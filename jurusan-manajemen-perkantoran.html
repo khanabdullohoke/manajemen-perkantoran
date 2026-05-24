@@ -8,7 +8,7 @@
   <meta name="keywords" content="jurusan manajemen perkantoran SMK, OTKP SMK, prospek kerja manajemen perkantoran, mata pelajaran OTKP SMK, kompetensi keahlian manajemen perkantoran" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
 
   <script type="application/ld+json">
   {
@@ -41,25 +41,30 @@
 
   <style>
     :root {
-      --primary: #1a4a6b;
-      --primary-dark: #0d2f45;
-      --accent: #e8a020;
-      --accent-light: #f5c842;
-      --bg: #f7f9fc;
-      --surface: #ffffff;
-      --text: #1c2b3a;
-      --text-muted: #5a7080;
-      --border: #dde6ef;
-      --radius: 14px;
-      --shadow: 0 4px 24px rgba(26,74,107,0.10);
+      --blue-deep:    #0b3d91;
+      --blue-mid:     #1565c0;
+      --blue-bright:  #1e88e5;
+      --blue-pale:    #e8f1fc;
+      --blue-pale2:   #ddeafb;
+      --text-mid:     #3a5a8c;
+      --gold:         #ffb300;
+      --gold-light:   #ffd54f;
+      --gold-pale:    #fff8e1;
+      --bg:           #f5f9ff;
+      --surface:      #ffffff;
+      --text:         #18293f;
+      --text-muted:   #5b7499;
+      --border:       #d5e4f7;
+      --radius:       14px;
+      --shadow:       0 2px 18px rgba(11,61,145,0.09);
+      --shadow-md:    0 6px 32px rgba(11,61,145,0.14);
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
     html { scroll-behavior: smooth; }
 
     body {
-      font-family: 'Source Sans 3', sans-serif;
+      font-family: 'DM Sans', sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.7;
@@ -68,20 +73,82 @@
 
     /* ── TOP BAR ── */
     .topbar {
-      background: var(--primary-dark);
-      color: rgba(255,255,255,0.7);
+      background: var(--blue-deep);
+      color: rgba(255,255,255,0.68);
       font-size: 12px;
+      font-family: 'DM Sans', sans-serif;
       text-align: center;
-      padding: 8px 16px;
-      letter-spacing: 0.4px;
+      padding: 9px 16px;
+      letter-spacing: 0.3px;
     }
-    .topbar span { color: var(--accent-light); font-weight: 600; }
+    .topbar span {
+      color: var(--gold-light);
+      font-weight: 600;
+    }
+
+    /* ── NAVBAR ── */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(11,61,145,0.96);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255,255,255,0.10);
+      padding: 0 24px;
+    }
+    .navbar-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 52px;
+      gap: 16px;
+    }
+    .navbar-brand {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      color: #fff;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+    }
+    .navbar-brand .dot {
+      width: 8px; height: 8px;
+      background: var(--gold);
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .navbar-links {
+      display: flex;
+      gap: 4px;
+      list-style: none;
+      flex-wrap: wrap;
+    }
+    .navbar-links a {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      color: rgba(255,255,255,0.78);
+      text-decoration: none;
+      padding: 5px 12px;
+      border-radius: 100px;
+      transition: background 0.2s, color 0.2s;
+    }
+    .navbar-links a:hover {
+      background: rgba(255,255,255,0.13);
+      color: #fff;
+    }
+    @media (max-width: 600px) { .navbar-links { display: none; } }
 
     /* ── HERO ── */
     .hero {
-      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 60%, #2a6490 100%);
+      background: linear-gradient(140deg, var(--blue-deep) 0%, var(--blue-mid) 55%, var(--blue-bright) 100%);
       color: #fff;
-      padding: 64px 24px 56px;
+      padding: 72px 24px 64px;
       text-align: center;
       position: relative;
       overflow: hidden;
@@ -91,139 +158,214 @@
       position: absolute;
       inset: 0;
       background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      pointer-events: none;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -40px; left: 50%; transform: translateX(-50%);
+      width: 600px; height: 200px;
+      background: radial-gradient(ellipse, rgba(255,179,0,0.12) 0%, transparent 70%);
+      pointer-events: none;
     }
     .hero-badge {
+      font-family: 'Plus Jakarta Sans', sans-serif;
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: rgba(232,160,32,0.18);
-      border: 1px solid rgba(232,160,32,0.4);
-      color: var(--accent-light);
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 1px;
+      background: rgba(255,179,0,0.16);
+      border: 1px solid rgba(255,213,79,0.40);
+      color: var(--gold-light);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
       text-transform: uppercase;
-      padding: 6px 16px;
+      padding: 6px 18px;
       border-radius: 100px;
-      margin-bottom: 24px;
+      margin-bottom: 26px;
+      position: relative;
     }
     .hero h1 {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(1.8rem, 5vw, 2.8rem);
-      font-weight: 700;
-      line-height: 1.25;
-      margin-bottom: 16px;
-      max-width: 760px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(1.75rem, 5vw, 2.75rem);
+      font-weight: 800;
+      line-height: 1.22;
+      margin-bottom: 18px;
+      max-width: 780px;
       margin-left: auto;
       margin-right: auto;
+      position: relative;
+      letter-spacing: -0.02em;
     }
     .hero p {
-      font-size: clamp(1rem, 2.5vw, 1.15rem);
-      color: rgba(255,255,255,0.78);
-      max-width: 620px;
-      margin: 0 auto 32px;
+      font-size: clamp(0.98rem, 2.4vw, 1.12rem);
+      color: rgba(255,255,255,0.76);
+      max-width: 600px;
+      margin: 0 auto 36px;
+      position: relative;
+      font-weight: 400;
     }
     .hero-meta {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 12px;
+      gap: 10px;
       font-size: 13px;
+      position: relative;
     }
     .hero-meta span {
-      background: rgba(255,255,255,0.12);
-      border: 1px solid rgba(255,255,255,0.2);
-      padding: 6px 16px;
+      background: rgba(255,255,255,0.11);
+      border: 1px solid rgba(255,255,255,0.18);
+      padding: 6px 18px;
       border-radius: 100px;
-      color: rgba(255,255,255,0.85);
+      color: rgba(255,255,255,0.88);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+    }
+    .hero-cta {
+      margin-top: 32px;
+      position: relative;
+    }
+
+    /* ── BUTTONS ── */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 28px;
+      border-radius: 100px;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      transition: transform 0.2s, box-shadow 0.2s, opacity 0.2s;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold) 0%, #f9a825 100%);
+      color: var(--blue-deep);
+      box-shadow: 0 4px 20px rgba(255,179,0,0.40), 0 1px 4px rgba(255,179,0,0.20);
+    }
+    .btn-gold:hover {
+      box-shadow: 0 8px 32px rgba(255,179,0,0.55), 0 2px 8px rgba(255,179,0,0.25);
+    }
+    .btn-outline-white {
+      background: transparent;
+      color: #fff;
+      border: 2px solid rgba(255,255,255,0.38);
+    }
+    .btn-outline-white:hover {
+      background: rgba(255,255,255,0.10);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+    }
+    .btn-blue {
+      background: var(--blue-mid);
+      color: #fff;
+      box-shadow: 0 4px 20px rgba(21,101,192,0.35);
+    }
+    .btn-blue:hover {
+      box-shadow: 0 8px 28px rgba(21,101,192,0.45);
     }
 
     /* ── WRAPPER ── */
     .wrapper {
-      max-width: 860px;
+      max-width: 880px;
       margin: 0 auto;
       padding: 0 20px;
     }
 
-    /* ── INTRO ── */
+    /* ── INTRO CALLOUT ── */
     .intro-section {
       background: var(--surface);
-      border-left: 4px solid var(--accent);
+      border-left: 4px solid var(--gold);
       border-radius: var(--radius);
       padding: 28px 32px;
-      margin: 40px auto;
-      max-width: 860px;
-      margin-left: auto;
-      margin-right: auto;
+      margin: 44px auto;
+      max-width: 880px;
       box-shadow: var(--shadow);
-      font-size: 1.05rem;
+      font-size: 1.04rem;
       color: var(--text);
+      line-height: 1.75;
     }
-    .intro-section strong { color: var(--primary); }
+    .intro-section strong { color: var(--blue-mid); }
 
     /* ── SECTION ── */
     .section {
-      max-width: 860px;
-      margin: 48px auto;
+      max-width: 880px;
+      margin: 52px auto;
       padding: 0 20px;
     }
     .section-label {
+      font-family: 'Plus Jakarta Sans', sans-serif;
       font-size: 11px;
       font-weight: 700;
       letter-spacing: 2px;
       text-transform: uppercase;
-      color: var(--accent);
+      color: var(--gold);
       margin-bottom: 8px;
     }
     .section h2 {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(1.4rem, 3.5vw, 1.9rem);
-      color: var(--primary-dark);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(1.35rem, 3.5vw, 1.85rem);
+      font-weight: 800;
+      color: var(--blue-deep);
       margin-bottom: 24px;
       line-height: 1.3;
+      letter-spacing: -0.02em;
+    }
+    .section-desc {
+      color: var(--text-muted);
+      margin-bottom: 28px;
+      font-size: 15px;
+      line-height: 1.7;
     }
     .divider {
       border: none;
-      border-top: 2px solid var(--border);
-      margin: 48px auto;
-      max-width: 860px;
+      border-top: 1px solid var(--border);
+      margin: 52px auto;
+      max-width: 880px;
     }
 
     /* ── STATS ── */
     .stats-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 16px;
+      gap: 14px;
       margin-bottom: 32px;
     }
     @media (max-width: 600px) { .stats-grid { grid-template-columns: repeat(2, 1fr); } }
     .stat-card {
-      background: var(--primary);
+      background: linear-gradient(140deg, var(--blue-mid) 0%, var(--blue-bright) 100%);
       color: #fff;
       border-radius: var(--radius);
-      padding: 20px 16px;
+      padding: 22px 16px;
       text-align: center;
+      box-shadow: 0 4px 16px rgba(21,101,192,0.20);
     }
     .stat-card .val {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.8rem;
-      font-weight: 700;
-      color: var(--accent-light);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--gold-light);
       display: block;
+      letter-spacing: -0.02em;
     }
     .stat-card .lbl {
       font-size: 12px;
-      color: rgba(255,255,255,0.75);
-      margin-top: 4px;
+      color: rgba(255,255,255,0.72);
+      margin-top: 5px;
       line-height: 1.4;
     }
 
-    /* ── MAPEL ── */
+    /* ── MAPEL TAGS ── */
     .mapel-group { margin-bottom: 28px; }
     .mapel-group h3 {
-      font-size: 15px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 14.5px;
       font-weight: 700;
-      color: var(--primary);
+      color: var(--blue-mid);
       margin-bottom: 12px;
       padding-bottom: 8px;
       border-bottom: 2px solid var(--border);
@@ -234,24 +376,27 @@
       gap: 8px;
     }
     .mapel-tags span {
-      background: var(--bg);
+      background: var(--blue-pale);
       border: 1px solid var(--border);
-      color: var(--text);
+      color: var(--text-mid);
       font-size: 13px;
+      font-family: 'DM Sans', sans-serif;
       padding: 6px 14px;
       border-radius: 100px;
+      font-weight: 500;
     }
     .mapel-tags span.highlight {
-      background: var(--primary);
+      background: var(--blue-mid);
       color: #fff;
-      border-color: var(--primary);
+      border-color: var(--blue-mid);
+      font-weight: 600;
     }
 
-    /* ── KOMPETENSI ── */
+    /* ── KOMPETENSI CARDS ── */
     .kompetensi-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 20px;
+      gap: 18px;
     }
     .komp-card {
       background: var(--surface);
@@ -259,235 +404,288 @@
       border-radius: var(--radius);
       padding: 24px 20px;
       box-shadow: var(--shadow);
-      transition: transform 0.2s, box-shadow 0.2s;
+      transition: transform 0.22s, box-shadow 0.22s;
     }
-    .komp-card:hover { transform: translateY(-4px); box-shadow: 0 8px 32px rgba(26,74,107,0.15); }
+    .komp-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
     .komp-icon {
       font-size: 28px;
       margin-bottom: 12px;
       display: block;
     }
     .komp-card h4 {
-      font-size: 15px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 14.5px;
       font-weight: 700;
-      color: var(--primary-dark);
+      color: var(--blue-deep);
       margin-bottom: 8px;
-      line-height: 1.3;
+      line-height: 1.35;
     }
     .komp-card p {
       font-size: 13.5px;
       color: var(--text-muted);
-      line-height: 1.6;
+      line-height: 1.65;
     }
 
-    /* ── KARIR ── */
+    /* ── KARIR GRID ── */
     .karir-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(162px, 1fr));
       gap: 12px;
     }
     .karir-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 16px 14px;
+      padding: 18px 14px;
       text-align: center;
       font-size: 13px;
       color: var(--text);
       font-weight: 500;
       box-shadow: var(--shadow);
+      font-family: 'DM Sans', sans-serif;
+      transition: border-color 0.2s, box-shadow 0.2s;
     }
-    .karir-card .k-icon { font-size: 22px; display: block; margin-bottom: 6px; }
-
+    .karir-card:hover {
+      border-color: var(--blue-bright);
+      box-shadow: var(--shadow-md);
+    }
+    .karir-card .k-icon {
+      font-size: 22px;
+      display: block;
+      margin-bottom: 7px;
+    }
     .karir-note {
-      margin-top: 20px;
-      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      margin-top: 22px;
+      background: linear-gradient(135deg, var(--blue-deep) 0%, var(--blue-mid) 100%);
       color: rgba(255,255,255,0.85);
       border-radius: var(--radius);
-      padding: 20px 24px;
-      font-size: 14px;
-      line-height: 1.7;
+      padding: 22px 26px;
+      font-size: 14.5px;
+      line-height: 1.75;
     }
 
     /* ── SERTIFIKASI TABLE ── */
-    .table-wrap { overflow-x: auto; }
+    .table-wrap { overflow-x: auto; border-radius: var(--radius); box-shadow: var(--shadow); }
     table {
       width: 100%;
       border-collapse: collapse;
       font-size: 14px;
+      background: var(--surface);
+      border-radius: var(--radius);
+      overflow: hidden;
     }
-    thead { background: var(--primary); color: #fff; }
-    thead th { padding: 14px 16px; text-align: left; font-weight: 600; }
+    thead { background: linear-gradient(90deg, var(--blue-deep), var(--blue-mid)); color: #fff; }
+    thead th {
+      padding: 15px 18px;
+      text-align: left;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 0.3px;
+    }
     tbody tr { border-bottom: 1px solid var(--border); }
-    tbody tr:hover { background: #f0f6fc; }
-    tbody td { padding: 13px 16px; color: var(--text); vertical-align: top; }
+    tbody tr:last-child { border-bottom: none; }
+    tbody tr:hover { background: var(--blue-pale); }
+    tbody td { padding: 14px 18px; color: var(--text); vertical-align: top; }
 
-    /* ── TIPS ── */
+    /* ── TIPS GRID ── */
     .tips-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-      gap: 20px;
+      gap: 18px;
     }
     .tip-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 24px 20px;
+      padding: 26px 22px;
       box-shadow: var(--shadow);
       position: relative;
+      transition: transform 0.22s, box-shadow 0.22s;
     }
+    .tip-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
     .tip-num {
-      font-family: 'Playfair Display', serif;
-      font-size: 2rem;
-      font-weight: 700;
-      color: var(--accent);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 2.1rem;
+      font-weight: 800;
+      color: var(--gold);
       line-height: 1;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
       display: block;
+      letter-spacing: -0.03em;
     }
-    .tip-card h4 { font-size: 15px; color: var(--primary-dark); margin-bottom: 8px; font-weight: 700; }
-    .tip-card p { font-size: 13.5px; color: var(--text-muted); line-height: 1.6; }
+    .tip-card h4 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--blue-deep);
+      margin-bottom: 8px;
+      line-height: 1.35;
+    }
+    .tip-card p { font-size: 13.5px; color: var(--text-muted); line-height: 1.65; }
 
     /* ── FAQ ── */
-    .faq-list { display: flex; flex-direction: column; gap: 12px; }
+    .faq-list { display: flex; flex-direction: column; gap: 10px; }
     .faq-item {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       overflow: hidden;
       box-shadow: var(--shadow);
+      transition: border-color 0.2s;
     }
+    .faq-item.open { border-color: var(--blue-bright); }
     .faq-q {
       width: 100%;
       text-align: left;
-      padding: 18px 20px;
+      padding: 18px 22px;
       background: none;
       border: none;
       cursor: pointer;
       font-size: 15px;
       font-weight: 600;
-      color: var(--primary-dark);
+      color: var(--blue-deep);
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 12px;
-      font-family: inherit;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      line-height: 1.4;
     }
     .faq-q .arrow {
-      width: 24px;
-      height: 24px;
+      width: 26px; height: 26px;
       border-radius: 50%;
-      background: var(--bg);
+      background: var(--blue-pale);
+      color: var(--blue-mid);
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      font-size: 14px;
-      transition: transform 0.3s;
+      font-size: 13px;
+      transition: transform 0.3s, background 0.2s;
     }
-    .faq-item.open .faq-q .arrow { transform: rotate(180deg); }
+    .faq-item.open .faq-q .arrow {
+      transform: rotate(180deg);
+      background: var(--blue-mid);
+      color: #fff;
+    }
     .faq-a {
       max-height: 0;
       overflow: hidden;
-      transition: max-height 0.35s ease, padding 0.3s;
-      padding: 0 20px;
+      transition: max-height 0.38s ease, padding 0.3s;
+      padding: 0 22px;
       color: var(--text-muted);
       font-size: 14.5px;
-      line-height: 1.75;
+      line-height: 1.78;
     }
-    .faq-item.open .faq-a {
-      max-height: 300px;
-      padding: 0 20px 18px;
-    }
+    .faq-item.open .faq-a { max-height: 320px; padding: 0 22px 20px; }
 
-    /* ── CTA ── */
+    /* ── CTA SECTION ── */
     .cta-section {
-      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+      background: linear-gradient(140deg, var(--blue-deep) 0%, var(--blue-mid) 60%, var(--blue-bright) 100%);
       color: #fff;
       text-align: center;
-      padding: 56px 24px;
-      margin-top: 64px;
+      padding: 64px 24px;
+      margin-top: 72px;
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-section::before {
+      content: '';
+      position: absolute;
+      top: -60px; left: 50%; transform: translateX(-50%);
+      width: 500px; height: 300px;
+      background: radial-gradient(ellipse, rgba(255,179,0,0.14) 0%, transparent 70%);
+      pointer-events: none;
     }
     .cta-section h2 {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(1.5rem, 4vw, 2.1rem);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(1.45rem, 4vw, 2.1rem);
+      font-weight: 800;
       margin-bottom: 12px;
+      letter-spacing: -0.02em;
+      position: relative;
     }
     .cta-section p {
-      color: rgba(255,255,255,0.75);
-      margin-bottom: 32px;
+      color: rgba(255,255,255,0.73);
+      margin-bottom: 36px;
       font-size: 15px;
-      max-width: 500px;
+      max-width: 480px;
       margin-left: auto;
       margin-right: auto;
+      position: relative;
     }
-    .cta-buttons { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 14px 28px;
-      border-radius: 100px;
-      font-size: 14px;
-      font-weight: 700;
-      text-decoration: none;
-      cursor: pointer;
-      border: none;
-      font-family: inherit;
-      transition: transform 0.2s, box-shadow 0.2s;
-    }
-    .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.2); }
-    .btn-primary { background: var(--accent); color: var(--primary-dark); }
-    .btn-outline { background: transparent; color: #fff; border: 2px solid rgba(255,255,255,0.4); }
+    .cta-buttons { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; position: relative; }
 
     /* ── JURUSAN LAIN ── */
     .jurusan-links {
       background: var(--surface);
       border-top: 1px solid var(--border);
-      padding: 28px 20px;
+      padding: 30px 20px;
       text-align: center;
     }
     .jurusan-links p {
       font-size: 13px;
       color: var(--text-muted);
       margin-bottom: 14px;
+      font-family: 'DM Sans', sans-serif;
     }
     .jurusan-links a {
       display: inline-block;
-      margin: 4px 6px;
+      margin: 4px 5px;
       font-size: 13px;
-      color: var(--primary);
-      background: var(--bg);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 500;
+      color: var(--text-mid);
+      background: var(--blue-pale);
       border: 1px solid var(--border);
       padding: 6px 16px;
       border-radius: 100px;
       text-decoration: none;
-      transition: background 0.2s, color 0.2s;
+      transition: background 0.2s, color 0.2s, border-color 0.2s;
     }
-    .jurusan-links a:hover, .jurusan-links a.active {
-      background: var(--primary);
+    .jurusan-links a:hover,
+    .jurusan-links a.active {
+      background: var(--blue-mid);
       color: #fff;
-      border-color: var(--primary);
+      border-color: var(--blue-mid);
     }
 
     /* ── FOOTER ── */
     footer {
-      background: var(--primary-dark);
-      color: rgba(255,255,255,0.5);
+      background: var(--blue-deep);
+      color: rgba(255,255,255,0.46);
       text-align: center;
-      font-size: 12px;
-      padding: 20px;
+      font-size: 12.5px;
+      padding: 22px;
+      font-family: 'DM Sans', sans-serif;
     }
 
     /* ── ANIMATIONS ── */
     @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(20px); }
+      from { opacity: 0; transform: translateY(22px); }
       to   { opacity: 1; transform: translateY(0); }
     }
-    .hero > * { animation: fadeUp 0.6s ease both; }
-    .hero > *:nth-child(2) { animation-delay: 0.1s; }
-    .hero > *:nth-child(3) { animation-delay: 0.2s; }
-    .hero > *:nth-child(4) { animation-delay: 0.3s; }
+    .hero > * { animation: fadeUp 0.65s cubic-bezier(.22,.8,.4,1) both; }
+    .hero > *:nth-child(1) { animation-delay: 0s; }
+    .hero > *:nth-child(2) { animation-delay: 0.10s; }
+    .hero > *:nth-child(3) { animation-delay: 0.20s; }
+    .hero > *:nth-child(4) { animation-delay: 0.30s; }
+    .hero > *:nth-child(5) { animation-delay: 0.40s; }
+
+    /* ── SCROLL REVEAL ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
   </style>
 </head>
 <body>
@@ -496,6 +694,22 @@
   <div class="topbar">
     🏫 SMK Ciledug Al-Musaddadiyah Garut &nbsp;|&nbsp; Kompetensi Keahlian: <span>Manajemen Perkantoran & Layanan Bisnis (MPLB)</span>
   </div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="navbar-inner">
+      <a href="#" class="navbar-brand">
+        <span class="dot"></span> MPLB SMK
+      </a>
+      <ul class="navbar-links">
+        <li><a href="#tentang">Tentang</a></li>
+        <li><a href="#mapel">Kurikulum</a></li>
+        <li><a href="#kompetensi">Keahlian</a></li>
+        <li><a href="#karir">Karir</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </div>
+  </nav>
 
   <!-- HERO -->
   <header class="hero">
@@ -507,23 +721,28 @@
       <span>📌 Program 3 Tahun</span>
       <span>📅 Diperbarui 2025</span>
     </div>
+    <div class="hero-cta">
+      <a href="#tentang" class="btn btn-gold">📋 Pelajari Lebih Lanjut</a>
+      &nbsp;
+      <a href="#faq" class="btn btn-outline-white">❓ Lihat FAQ</a>
+    </div>
   </header>
 
   <!-- INTRO -->
   <div class="wrapper">
-    <div class="intro-section">
+    <div class="intro-section reveal">
       Era bisnis modern membutuhkan tenaga administrasi yang tidak sekadar mengetik — mereka harus mampu mengelola dokumen digital, mengkoordinasi rapat, melayani klien secara profesional, hingga mengoperasikan sistem perkantoran berbasis teknologi. Jurusan <strong>Manajemen Perkantoran & Layanan Bisnis (MPLB)</strong> hadir untuk menjawab kebutuhan tersebut, membekali kamu dengan keahlian nyata yang langsung siap pakai di dunia kerja.
     </div>
   </div>
 
   <!-- APA ITU -->
-  <div class="section">
+  <div class="section reveal" id="tentang">
     <div class="section-label">Tentang Jurusan</div>
     <h2>Apa Itu Jurusan Manajemen Perkantoran di SMK?</h2>
-    <p style="color:var(--text-muted);margin-bottom:24px;font-size:15px;">
+    <p class="section-desc">
       Jurusan <strong>Manajemen Perkantoran & Layanan Bisnis (MPLB)</strong> — dulu dikenal sebagai Administrasi Perkantoran (OTKP) — adalah program keahlian yang membekali siswa dengan kemampuan mengelola kegiatan administrasi perkantoran secara efisien dan profesional. Mulai dari pengelolaan surat-menyurat, pengarsipan dokumen, pelayanan pelanggan, koordinasi rapat, hingga penggunaan perangkat lunak perkantoran modern.
     </p>
-    <p style="color:var(--text-muted);margin-bottom:32px;font-size:15px;">
+    <p class="section-desc">
       Berbeda dengan persepsi lama yang hanya identik dengan pekerjaan mengetik, lulusan MPLB masa kini dibekali kompetensi digital yang luas: mulai dari Google Workspace, Microsoft 365, sistem manajemen dokumen digital, hingga komunikasi bisnis lintas budaya yang diperlukan di lingkungan kerja profesional modern.
     </p>
 
@@ -550,10 +769,10 @@
   <hr class="divider" />
 
   <!-- MATA PELAJARAN -->
-  <div class="section">
+  <div class="section reveal" id="mapel">
     <div class="section-label">Kurikulum</div>
     <h2>Mata Pelajaran yang Dipelajari</h2>
-    <p style="color:var(--text-muted);margin-bottom:24px;font-size:15px;">Selama tiga tahun, kamu akan mempelajari dunia administrasi perkantoran dari fondasi hingga praktik tingkat lanjut berbasis digital.</p>
+    <p class="section-desc">Selama tiga tahun, kamu akan mempelajari dunia administrasi perkantoran dari fondasi hingga praktik tingkat lanjut berbasis digital.</p>
 
     <div class="mapel-group">
       <h3>Mata Pelajaran Umum & Adaptif</h3>
@@ -589,10 +808,10 @@
   <hr class="divider" />
 
   <!-- KOMPETENSI -->
-  <div class="section">
+  <div class="section reveal" id="kompetensi">
     <div class="section-label">Keahlian Lulusan</div>
     <h2>Kompetensi yang Dikuasai Lulusan</h2>
-    <p style="color:var(--text-muted);margin-bottom:24px;font-size:15px;">Berikut keahlian praktis yang wajib dikuasai lulusan Manajemen Perkantoran sesuai kebutuhan industri dan perkembangan teknologi.</p>
+    <p class="section-desc">Berikut keahlian praktis yang wajib dikuasai lulusan Manajemen Perkantoran sesuai kebutuhan industri dan perkembangan teknologi.</p>
 
     <div class="kompetensi-grid">
       <div class="komp-card">
@@ -631,10 +850,10 @@
   <hr class="divider" />
 
   <!-- KARIR -->
-  <div class="section">
+  <div class="section reveal" id="karir">
     <div class="section-label">Prospek Kerja</div>
     <h2>Prospek Karir Lulusan Manajemen Perkantoran SMK</h2>
-    <p style="color:var(--text-muted);margin-bottom:24px;font-size:15px;">Setiap perusahaan, instansi pemerintah, dan lembaga membutuhkan tenaga administrasi yang andal — menjadikan lulusan MPLB selalu dicari di berbagai sektor.</p>
+    <p class="section-desc">Setiap perusahaan, instansi pemerintah, dan lembaga membutuhkan tenaga administrasi yang andal — menjadikan lulusan MPLB selalu dicari di berbagai sektor.</p>
 
     <div class="karir-grid">
       <div class="karir-card"><span class="k-icon">🏢</span>Staf Administrasi</div>
@@ -657,10 +876,10 @@
   <hr class="divider" />
 
   <!-- SERTIFIKASI -->
-  <div class="section">
+  <div class="section reveal">
     <div class="section-label">Sertifikasi Profesi</div>
     <h2>Sertifikasi Profesi yang Dapat Diraih</h2>
-    <p style="color:var(--text-muted);margin-bottom:24px;font-size:15px;">Sertifikasi ini meningkatkan nilai jual lulusan secara signifikan di hadapan perusahaan dan instansi.</p>
+    <p class="section-desc">Sertifikasi ini meningkatkan nilai jual lulusan secara signifikan di hadapan perusahaan dan instansi.</p>
 
     <div class="table-wrap">
       <table>
@@ -705,10 +924,10 @@
   <hr class="divider" />
 
   <!-- TIPS -->
-  <div class="section">
+  <div class="section reveal">
     <div class="section-label">Tips Sukses</div>
     <h2>Tips Sukses di Jurusan Manajemen Perkantoran</h2>
-    <p style="color:var(--text-muted);margin-bottom:24px;font-size:15px;">Empat kunci yang membedakan lulusan biasa dengan profesional administrasi yang langsung diminati perusahaan.</p>
+    <p class="section-desc">Empat kunci yang membedakan lulusan biasa dengan profesional administrasi yang langsung diminati perusahaan.</p>
 
     <div class="tips-grid">
       <div class="tip-card">
@@ -737,10 +956,10 @@
   <hr class="divider" />
 
   <!-- FAQ -->
-  <div class="section">
+  <div class="section reveal" id="faq">
     <div class="section-label">FAQ</div>
     <h2>Pertanyaan yang Sering Ditanyakan</h2>
-    <p style="color:var(--text-muted);margin-bottom:24px;font-size:15px;">Jawaban jujur untuk keraguan yang paling umum dari calon siswa dan orang tua.</p>
+    <p class="section-desc">Jawaban jujur untuk keraguan yang paling umum dari calon siswa dan orang tua.</p>
 
     <div class="faq-list">
       <div class="faq-item">
@@ -786,8 +1005,8 @@
     <h2>Siap Membangun Karir Profesional di Dunia Perkantoran?</h2>
     <p>Hubungi sekolah untuk informasi pendaftaran, jadwal kunjungan, dan konsultasi pemilihan jurusan gratis.</p>
     <div class="cta-buttons">
-      <a href="#" class="btn btn-primary">📝 Daftar Sekarang</a>
-      <a href="#" class="btn btn-outline">📞 Hubungi Kami</a>
+      <a href="#" class="btn btn-gold">📝 Daftar Sekarang</a>
+      <a href="#" class="btn btn-outline-white">📞 Hubungi Kami</a>
     </div>
   </section>
 
@@ -798,8 +1017,9 @@
     <a href="#">Bisnis Digital</a>
     <a href="#">Teknik Komputer & Jaringan</a>
     <a href="#" class="active">Manajemen Perkantoran</a>
-    <a href="#">Pemasaran</a>
-    <a href="#">Farmasi</a>
+    <a href="#">Bisnis Digital</a>
+    <a href="#">Teknik Kendaraan Ringan</a>
+    <a href="#">Teknik Sepeda Motor</a>
     <a href="#">Jurusan Lainnya</a>
   </div>
 
@@ -816,6 +1036,18 @@
       });
       if (!isOpen) item.classList.add('open');
     }
+
+    // Scroll reveal
+    var revealEls = document.querySelectorAll('.reveal');
+    var observer = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.10 });
+    revealEls.forEach(function(el) { observer.observe(el); });
   </script>
 
 </body>
